@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NetPulse — Home Lab Ops & Helpdesk</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">NetPulse Ops</div>
+          <div class="brand-sub">Home Lab Suite</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <div class="nav-section">Command Center</div>
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">◫</span><span>Overview</span>
+        </button>
+        <button class="nav-item" data-view="topology">
+          <span class="nav-icon">◈</span><span>Network Topology</span>
+        </button>
+        <button class="nav-item" data-view="devices">
+          <span class="nav-icon">▤</span><span>Devices & Config</span>
+          <span class="nav-badge" id="badge-devices">0</span>
+        </button>
+
+        <div class="nav-section">Operations</div>
+        <button class="nav-item" data-view="monitoring">
+          <span class="nav-icon">∿</span><span>Network Monitor</span>
+          <span class="nav-badge danger hidden" id="badge-alerts">0</span>
+        </button>
+        <button class="nav-item" data-view="helpdesk">
+          <span class="nav-icon">✎</span><span>Helpdesk Tickets</span>
+          <span class="nav-badge warn" id="badge-tickets">0</span>
+        </button>
+        <button class="nav-item" data-view="troubleshoot">
+          <span class="nav-icon">✚</span><span>PC Troubleshooter</span>
+        </button>
+
+        <div class="nav-section">Diagnostics</div>
+        <button class="nav-item" data-view="terminal">
+          <span class="nav-icon">&gt;_</span><span>Lab CLI Console</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="live-indicator">
+          <span class="pulse-dot"></span>
+          <span id="live-status-text">Telemetry Live (4s)</span>
+        </div>
+        <button class="btn-icon" id="theme-toggle" title="Toggle Dark/Light Theme">☾</button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="page-title">Overview</h1>
+          <div class="page-subtitle" id="page-subtitle">Real-time health of your configured home lab network, helpdesk queue, and diagnostics.</div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-secondary btn-sm" id="btn-export-net" title="Download full JSON configuration bundle">↓ Export Lab Config</button>
+          <button class="btn btn-secondary btn-sm" id="btn-refresh">↻ Refresh</button>
+          <button class="btn btn-primary btn-sm" id="btn-quick-ticket">+ New Ticket</button>
+        </div>
+      </header>
+
+      <div id="view-container" class="content"></div>
+    </main>
+  </div>
+
+  <!-- Slide-over Drawer (Device Inspector / Ticket Detail) -->
+  <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+  <aside id="drawer" class="drawer hidden">
+    <div class="drawer-header">
+      <div>
+        <div class="drawer-title" id="drawer-title">Details</div>
+        <div class="drawer-sub" id="drawer-sub"></div>
+      </div>
+      <button class="btn-icon" id="drawer-close">✕</button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <!-- Modal -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Modal</h3>
+        <button class="btn-icon" id="modal-close">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/dashboard.js"></script>
+  <script src="/js/topology.js"></script>
+  <script src="/js/devices.js"></script>
+  <script src="/js/monitoring.js"></script>
+  <script src="/js/helpdesk.js"></script>
+  <script src="/js/troubleshoot.js"></script>
+  <script src="/js/terminal.js"></script>
+</body>
+</html>
